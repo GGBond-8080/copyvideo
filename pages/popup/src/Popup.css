@@ -1,30 +1,336 @@
-.App {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  text-align: center;
-  height: 100%;
-  padding: 1rem;
+/* ==================== Layout ==================== */
+
+.popup {
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: #fff;
+  color: #1a1a1a;
 }
 
-.App-logo {
-  height: 50vmin;
-  margin-bottom: 1rem;
-}
+/* ==================== Header ==================== */
 
-.App-header {
-  height: 100%;
+.popup-hd {
   display: flex;
-  flex-direction: column;
   align-items: center;
-  justify-content: flex-end;
-  font-size: 0.75rem;
+  gap: 10px;
+  padding: 16px 20px 14px;
+  border-bottom: 1px solid #f0f0f0;
 }
 
-code {
-  background: rgba(148, 163, 184, 0.5);
-  border-radius: 0.25rem;
-  padding: 0.2rem 0.5rem;
+.popup-hd svg {
+  flex-shrink: 0;
+}
+
+.popup-hd h1 {
+  font-size: 15px;
+  font-weight: 700;
+  margin: 0;
+  letter-spacing: 0.3px;
+}
+
+.popup-hd .ver {
+  margin-left: auto;
+  font-size: 11px;
+  color: #bbb;
+  font-weight: 400;
+}
+
+/* ==================== Video card ==================== */
+
+.vcard {
+  margin: 14px 16px 0;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #f7f8fa;
+}
+
+.vcard-thumb {
+  position: relative;
+  width: 100%;
+  height: 0;
+  padding-bottom: 50%;
+  overflow: hidden;
+  background: #e8e8e8;
+}
+
+.vcard-thumb img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.vcard-thumb .badge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 4px;
+  color: #fff;
+}
+
+.badge-douyin {
+  background: #fe2c55;
+}
+
+.badge-bili {
+  background: #00a1d6;
+}
+
+.vcard-body {
+  padding: 10px 12px 12px;
+}
+
+.vcard-title {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.5;
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ==================== Buttons ==================== */
+
+.btn-dl {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: calc(100% - 32px);
+  margin: 12px 16px 0;
+  padding: 11px 0;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 0.25s,
+    box-shadow 0.25s,
+    transform 0.15s;
+  color: #fff;
+  background: #1a1a1a;
+}
+
+.btn-dl:hover:not(:disabled) {
+  background: #333;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+  transform: translateY(-1px);
+}
+
+.btn-dl:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.btn-dl:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-dl.ok {
+  background: #16a34a;
+}
+
+.btn-dl.err {
+  background: #dc2626;
+}
+
+/* ==================== Empty state ==================== */
+
+.empty {
+  padding: 28px 20px;
+  text-align: center;
+  color: #999;
+}
+
+.empty p {
+  font-size: 13px;
+  line-height: 1.7;
+  margin: 0 0 14px;
+}
+
+.tags {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+}
+
+.tag {
+  font-size: 12px;
+  padding: 3px 14px;
+  border-radius: 20px;
+  background: #f5f5f5;
+  color: #666;
+  font-weight: 500;
+}
+
+/* ==================== Link section ==================== */
+
+.link-sec {
+  margin: 14px 16px 0;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #ccc;
+  font-size: 12px;
+  margin-bottom: 10px;
+}
+
+.divider::before,
+.divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: #f0f0f0;
+}
+
+.link-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border: 1.5px solid #eaeaea;
+  border-radius: 8px;
+  font-size: 13px;
+  font-family: inherit;
+  color: #333;
+  background: #fafafa;
+  outline: none;
+  resize: vertical;
+  min-height: 38px;
+  max-height: 100px;
+  line-height: 1.5;
+  transition:
+    border-color 0.2s,
+    background 0.2s;
+  margin-bottom: 8px;
+}
+
+.link-input:focus {
+  border-color: #1a1a1a;
+  background: #fff;
+}
+
+.link-input:disabled {
+  opacity: 0.5;
+}
+
+.btn-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  padding: 10px 0;
+  border: 1.5px solid #1a1a1a;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    color 0.2s,
+    transform 0.15s;
+  color: #1a1a1a;
+  background: #fff;
+}
+
+.btn-link:hover:not(:disabled) {
+  background: #1a1a1a;
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+.btn-link:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.btn-link:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-link.ok {
+  border-color: #16a34a;
+  color: #16a34a;
+}
+
+.btn-link.err {
+  border-color: #dc2626;
+  color: #dc2626;
+}
+
+/* ==================== Status msg ==================== */
+
+.msg {
+  font-size: 12px;
+  text-align: center;
+  margin-top: 8px;
+  color: #999;
+  line-height: 1.5;
+}
+
+.msg.err {
+  color: #dc2626;
+}
+
+.msg.ok {
+  color: #16a34a;
+}
+
+/* ==================== Footer ==================== */
+
+.foot {
+  display: flex;
+  justify-content: center;
+  padding: 10px 16px 14px;
+  margin-top: 12px;
+  border-top: 1px solid #f0f0f0;
+}
+
+.foot a {
+  font-size: 12px;
+  color: #bbb;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.foot a:hover {
+  color: #1a1a1a;
+}
+
+/* ==================== Loading ==================== */
+
+.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  color: #ccc;
+  font-size: 13px;
+  gap: 8px;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.spinner {
+  width: 18px;
+  height: 18px;
+  border: 2px solid #eee;
+  border-top-color: #1a1a1a;
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
 }
