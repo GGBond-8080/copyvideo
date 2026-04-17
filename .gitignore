@@ -8,6 +8,10 @@
 **/dist
 **/build
 **/dist-zip
+**/dist-crx
+download_video/
+.keys/
+*.pem
 chrome-extension/manifest.js
 chrome-extension/pre-build.tsconfig.tsbuildinfo
 tsconfig.tsbuildinfo
